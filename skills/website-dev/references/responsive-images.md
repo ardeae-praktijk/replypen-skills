@@ -30,6 +30,8 @@ Gotchas found in practice (all handled below):
 - a numeric `width="…"` becomes the **only** output width; the plugin overwrites `width`/`height` with the
   master's pixels (a 100 px icon renders 1600 px wide);
 - absolute `src` resolves against the input dir, not passthrough folders (`public/` served at `/`).
+- add the package with the pnpm major CI runs (`CI=true mise exec pnpm@11 -- pnpm add -D @11ty/eleventy-img`): pnpm 11 refuses
+  versions published under a day ago (`minimumReleaseAge`), so a pnpm 10 lockfile with a fresh `sharp` fails CI.
 
 ```js
 // .eleventy.js (ESM). pnpm add -D @11ty/eleventy-img
