@@ -1,15 +1,13 @@
 ---
 name: website-dev
-description: >-
-  Coding-agent workflow for a public website repo that ReplyPen chat also edits (Eleventy or Jekyll,
-  Cloudflare Workers static assets deployed by .github/workflows/deploy.yml, root AGENTS.md with the site map). Use for ANY
-  change in such a repo: run it locally, build, look at the changed pages on phone and desktop width,
-  check links/images, push a branch preview, wait for the deploy check. Not for provisioning a new site.
+description: "Only in a website repo with a root AGENTS.md site map and .github/workflows/deploy.yml (Eleventy or Jekyll on Cloudflare Workers, also edited by ReplyPen chat). Use for any change there: local build, look at phone and desktop width, link/image check, branch preview, deploy check. Not for other repos or for provisioning a new site."
 ---
 
 # website-dev
 
 Edit in [replypen/replypen-skills](https://github.com/replypen/replypen-skills) only: installed copies are overwritten on update.
+Version **v2**. A global skill (`~/.agents/skills/website-dev`), installed and kept current by `setup-refresh`;
+a site's `AGENTS.md` names the minimum version.
 
 **The site's root `AGENTS.md` comes first**: where things live, recipes, URL style, form contract and
 site exceptions (other build steps, a separate production config). Where it differs from this file,
@@ -42,7 +40,8 @@ it wins. ReplyPen's chat agent reads only that `AGENTS.md`; it cannot build, you
 6. **Look at it:** open every changed page in a browser at 390 px and 1280 px wide (screenshot when
    your harness can) and compare with the ask: text right, layout intact, nothing else moved.
    A `_data/` or `_includes/` edit shows on many pages: look at two of them.
-7. **Check it:** `python3 .agents/skills/website-dev/scripts/check_page.py http://localhost:8787/<page> …`
+7. **Check it:** `python3 ~/.agents/skills/website-dev/scripts/check_page.py http://localhost:8787/<page> …`
+   (this skill's `scripts/`; adjust the path if it is installed elsewhere)
    (same checker the ReplyPen chat agent runs on its preview: HTTP 200, `<img>` and root-relative
    links resolve; `--expect-selector "#id"` for a section that must exist). Exit 1 = fix it.
 8. **Tooling-only change** (AGENTS.md, skills, scripts, CI): prove the site did not change. Build

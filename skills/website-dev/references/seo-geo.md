@@ -53,7 +53,7 @@ kickstart), apply all of it before the first preview.
   finds it late). Measured: largest image on a phone 7.3 s → 1.8 s, 2.5 MB → 0.4 MB.
 - **"Allowed" is not "served":** a CDN's AI-bot blocking (e.g. Cloudflare "Block AI bots") is invisible in
   `robots.txt`. Fetch the homepage with a GPTBot / ClaudeBot / PerplexityBot user agent and expect 200.
-- **Measure, don't guess:** before/after with [findability-score](https://github.com/replypen/replypen-skills/tree/main/skills/findability-score) (`pnpm dlx skills add replypen/replypen-skills -s findability-score -y`); ask
+- **Measure, don't guess:** before/after with [findability-score](https://github.com/replypen/replypen-skills/tree/main/skills/findability-score) (global skill, like this one); ask
   ChatGPT/Perplexity the 3 questions a customer would and read what they get wrong. A wrong fact there is
   fixed at its source (directory listing, Google profile), not on the site. AI answers quote the Google
   star rating verbatim: more reviews is often the biggest lever left after the site.

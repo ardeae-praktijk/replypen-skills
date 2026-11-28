@@ -1,10 +1,6 @@
 ---
 name: findability-score
-description: >-
-  Score how well a website will be found in Google and in AI assistants (ChatGPT, Perplexity, Google AI), old site
-  vs new site, as one plain-language HTML report (Dutch or English) for a non-technical owner; also a monthly
-  progress report. Use for "score <old url> vs <new url>", "hoe goed word ik gevonden", an SEO/GEO before-after for a
-  rebuilt site, or a monthly ranking report. Fixing what it finds: website-dev references/seo-geo.md.
+description: "Score how well a website is found in Google and AI assistants (ChatGPT, Perplexity, Google AI), old vs new site, as one plain HTML report (nl/en) for a non-technical owner; also a monthly report. Use for \"score <old url> vs <new url>\", \"hoe goed word ik gevonden\", an SEO/GEO before-after of a rebuilt site. Fixing findings: website-dev seo-geo.md."
 ---
 
 # findability-score
@@ -17,7 +13,7 @@ fetch-and-parse checks (no LLM), so the same site gives the same score. Stdlib P
 speed through `pnpm dlx lighthouse` + local Chrome (median of `--runs 3`).
 
 ```bash
-S=.agents/skills/findability-score/scripts/score_site.py
+S=~/.agents/skills/findability-score/scripts/score_site.py   # this skill's scripts/ (global install)
 python3 $S compare https://www.old.example https://preview.example --lang nl --name "Praktijk X" \
   --assume-indexable new --lighthouse --json scores.json --out report-nl.html \
   [--rankings rankings.json] [--ai-answers ai.json] [--ideas ideas.json]
@@ -37,7 +33,7 @@ python3 $S monthly history.json --lang nl --out monthly.html                    
 - **Monthly history** = `{"name","sample":bool,"note","launch_after":0,"months":[{"label","google","ai",
   "rankings":{term:pos},"ai_mentions":[n,of],"done":[…],"next":[…]}]}`. `sample: true` shows a "fictional figures"
   callout with `note`; `launch_after` = index of the month after which the new site went live (chart marker).
-- Tests (offline, stdlib): `python3 -m unittest discover -s .agents/skills/findability-score/scripts`.
+- Tests (offline, stdlib): `python3 -m unittest discover -s ~/.agents/skills/findability-score/scripts`.
 
 ## What the parts mean (labels are in the report, both languages)
 

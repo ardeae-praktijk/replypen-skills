@@ -29,8 +29,11 @@ The `rp` CLI (`rc` is an alias): `brew install --cask replypen/tap/rp` (macOS) o
 | [help-search-tuneup](skills/help-search-tuneup/SKILL.md) | weekly: improve a help center's browser search from the visitor searches ReplyPen logs |
 | [findability-score](skills/findability-score/SKILL.md) | before/after score of how well a site is found in Google and AI assistants, as a plain HTML report; monthly report |
 
-A website repo also commits a root `.replypenignore` with `/.agents/skills/website-dev/`, `/.agents/skills/help-search-tuneup/` and
-`/skills-lock.json`: the ReplyPen chat agent editing that site cannot build or push, so the loop would only confuse it.
+`website-dev` and `findability-score` are **global** skills, never a repo copy: on our team's machines
+`setup-refresh` (pjmuller/skills, which vendors them at a recorded commit) installs and updates them; others run
+`pnpm dlx skills add replypen/replypen-skills -s website-dev -g -y`. A site's `AGENTS.md` names the minimum version.
+A repo copy of `help-search-tuneup` goes in the site's root `.replypenignore` with `/skills-lock.json`: the ReplyPen
+chat agent cannot build or push, so the loop would only confuse it.
 
 Brain authoring (the agent's own knowledge repo) is documented in
 [replypen-brain-skills](https://github.com/replypen/replypen-brain-skills).
