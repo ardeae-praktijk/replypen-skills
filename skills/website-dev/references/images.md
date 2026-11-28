@@ -24,5 +24,9 @@ $S --webp public/img/hero.png      # writes hero.webp: update every reference, t
 - New or replaced asset: shrink it before the first commit.
 - Shrinking existing assets is visitor-visible: branch, preview, owner's OK (the loop, steps 6 and 9-10).
   Renaming to `.webp` breaks external links to the old URL: add a 301 in `_redirects` for any image a
-  search engine or another site may link to.
+  search engine or another site may link to. Put those static lines **above the first splat or `:placeholder`
+  rule**: Cloudflare counts every rule below one as dynamic and silently drops all past 100.
+- Keep the format (shrink in place only) for images other systems fetch: the product's emails and PDFs
+  (Outlook and PDF renderers lack WebP; `git grep` the app repos for the site's domain), `og:image`/share
+  images, favicons, and any file the site's tests pin.
 - Old originals stay in Git history; only new clones of a rewritten history would drop them. Do not rewrite history.
