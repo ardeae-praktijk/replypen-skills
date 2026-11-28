@@ -7,7 +7,7 @@ build output only. Visitors download the variant that fits their slot × screen 
 > [!NOTE]
 > Measured 2026-11 on an Eleventy site (Lighthouse mobile, median of 3, local A/B): home images 968 → 356 KB,
 > LCP 3.49 → 3.09 s; a photo page 481 → 173 KB, LCP 3.50 → 2.50 s. Logos shown at ~100 px were loading
-> 1600 px masters. Build +3 s, output +9.6 MB, no layout change (same page heights at 390 and 1280 px).
+> 1600 px masters. Build +3 s locally, +17 s on GitHub Actions (18 → 35 s), output +9.6 MB, no layout change (same page heights at 390 and 1280 px).
 
 ## Rules
 
@@ -62,7 +62,7 @@ export default function (cfg) {
 
 Layout: `{% if hero %}<link rel="preload" as="image" href="{{ hero | image_url }}" fetchpriority="high">{% endif %}`;
 page: front matter `hero: /path.jpg`, `style="--hero: url('{{ hero | image_url }}')"`. CI needs nothing extra:
-`build.sh` cleans `_site`, so variants are re-encoded every build (~3 s per 500 variants locally).
+`build.sh` cleans `_site`, so all ~500 variants are re-encoded every build (+17 s on GitHub Actions).
 
 ## Astro (`astro:assets`)
 
