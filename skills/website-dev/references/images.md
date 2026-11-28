@@ -10,7 +10,7 @@ every clone's history forever, in the checkout, and again in `_site/`.
 | Asset | Rule |
 |---|---|
 | Photo, screenshot, illustration | ≤1600 px on the longest side, WebP quality 80 (keep PNG only for flat UI art that is smaller as PNG) |
-| Smaller display variants | Generated at build (Astro `<Image>`, `@11ty/eleventy-img`), never committed |
+| Smaller display variants | Generated at build for each slot, never committed: [responsive-images.md](responsive-images.md) |
 | PDF (brochure, report) | Screen quality (`/ebook`, ~150 dpi); the print file stays with the customer |
 | Animated GIF | MP4/WebM `<video autoplay muted loop playsinline>` |
 | Logos, icons | SVG |
