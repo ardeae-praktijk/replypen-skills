@@ -18,7 +18,7 @@ python3 ~/.agents/skills/website-dev/scripts/site_disk.py report ~/code/*/site-*
 | `_site/`, `dist/`, `.astro/`, `.wrangler/tmp` | Regenerable: free on idle sites. `pnpm install && bash build.sh` rebuilt a byte-identical `_site/`. |
 | `node_modules/` | ~0 private when installed with the site's pinned pnpm; one pnpm major per machine keeps one store (a second major duplicates every package). Reinstall a tree whose private bytes are high. |
 | `.wrangler/state` | Never delete: local D1/KV/R2 data. |
-| Tracked assets | Compress images (WebP/AVIF) before the first commit; keep imports and provenance dumps out of the site repo. A committed file stays in every clone's history after deletion. |
+| Tracked assets | The real weight: [images.md](images.md). Keep imports and provenance dumps out of the site repo. |
 
 Free idle sites (dry run first; skips dirty checkouts and ones built or installed in the last 14 days):
 

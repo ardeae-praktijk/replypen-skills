@@ -24,7 +24,7 @@ it wins. ReplyPen's chat agent reads only that `AGENTS.md`; it cannot build, you
 1. **Fresh start:** `git pull --no-rebase`, then a branch: `git switch -c <name>`. The name becomes the
    preview hostname, so lowercase letters, digits and dashes only, short (`openingsuren-zomer`).
 2. **Tools:** Node comes from `mise.toml` (`mise install`). No `pnpm` on PATH? Prefix every command with
-   `mise exec pnpm@10 --` (e.g. `mise exec pnpm@10 -- bash build.sh`). Then `pnpm install`. Disk: [references/disk.md](references/disk.md).
+   `mise exec pnpm@10 --` (e.g. `mise exec pnpm@10 -- bash build.sh`). Then `pnpm install`. Disk: [references/disk.md](references/disk.md); images and PDFs: [references/images.md](references/images.md).
 3. **Edit** the smallest change that does the ask. A site-wide behaviour (links, images, scripts): owner and
    mechanism in [references/site-behaviour.md](references/site-behaviour.md) (build time before runtime JS; data
    from an API: build-time snapshot or runtime fetch; a nav dropdown without a framework).
