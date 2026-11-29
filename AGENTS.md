@@ -2,8 +2,8 @@
 
 Public MIT skill source for developers who work WITH ReplyPen from their own repos. Each
 `skills/<name>/SKILL.md` has `name` + `description` frontmatter and links its `references/`.
-Consumers vendor a copy with `pnpm dlx skills add replypen/replypen-skills -s <name> -y`; `website-dev` and
-`findability-score` are global instead: pjmuller/skills vendors them into its signed releases (`setup-refresh`).
+Consumers vendor a copy with `pnpm dlx skills add replypen/replypen-skills -s <name> -y`; `website-dev`,
+`findability-score` and `product-visuals` are global instead: pjmuller/skills vendors them into its signed releases (`setup-refresh`).
 Bump `website-dev`'s **Version** line when sites must require the new text (their AGENTS.md names the minimum).
 
 Rules:

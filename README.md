@@ -27,11 +27,12 @@ The `rp` CLI (`rc` is an alias): `brew install --cask replypen/tap/rp` (macOS) o
 | [replypen-core](skills/replypen-core/SKILL.md) | you got a run link / escalation ticket, need a narrow production read, or must route a finding |
 | [website-dev](skills/website-dev/SKILL.md) | you change a ReplyPen-edited website repo: local build, look, link check, branch preview |
 | [help-search-tuneup](skills/help-search-tuneup/SKILL.md) | weekly: improve a help center's browser search from the visitor searches ReplyPen logs |
+| [product-visuals](skills/product-visuals/SKILL.md) | drawn product screens on a website: screenshots that enlarge, or a mini step-by-step tour, from one HTML source |
 | [findability-score](skills/findability-score/SKILL.md) | before/after score of how well a site is found in Google and AI assistants, as a plain HTML report; monthly report |
 
-`website-dev` and `findability-score` are **global** skills, never a repo copy: on our team's machines
+`website-dev`, `findability-score` and `product-visuals` are **global** skills, never a repo copy: on our team's machines
 `setup-refresh` (pjmuller/skills, which vendors them at a recorded commit) installs and updates them; others run
-`pnpm dlx skills add replypen/replypen-skills -s website-dev -g -y`. A site's `AGENTS.md` names the minimum version.
+`pnpm dlx skills add replypen/replypen-skills -s website-dev -g -y` (same for the others). A site's `AGENTS.md` names the minimum version.
 A repo copy of `help-search-tuneup` goes in the site's root `.replypenignore` with `/skills-lock.json`: the ReplyPen
 chat agent cannot build or push, so the loop would only confuse it.
 

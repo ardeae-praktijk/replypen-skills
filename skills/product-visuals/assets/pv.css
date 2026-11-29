@@ -1,0 +1,77 @@
+/* product-visuals v1: figure + lightbox + mini tour + neutral mock primitives. Edit in replypen/replypen-skills
+   (skills/product-visuals/assets/pv.css); sites copy this file unchanged and theme it with the --pv-* tokens. */
+
+.pv-fig, .pv-tour, .pv-dialog, .pv-mock {
+  --pv-ink: #1f2430; --pv-muted: #5f6673; --pv-line: #dfe3ea; --pv-soft: #f5f7fa; --pv-paper: #fff;
+  --pv-accent: #1a73e8; --pv-accent-ink: #fff; --pv-glow: #fd9733; --pv-radius: 12px;
+  --pv-font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---- Figure: a screenshot that enlarges (pv.js opens it in a <dialog>; without JS the link opens the image) ---- */
+.pv-fig { margin: 16px 0; }
+.pv-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--pv-line); border-radius: var(--pv-radius); }
+.pv-fig figcaption { margin-top: 8px; font-size: 14px; color: var(--pv-muted); }
+[data-pv-zoom] { display: block; cursor: zoom-in; border-radius: var(--pv-radius); }
+[data-pv-zoom]:focus-visible { outline: 3px solid var(--pv-accent); outline-offset: 3px; }
+.pv-dialog { width: min(96vw, 1600px); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: var(--pv-radius); background: var(--pv-paper); overflow: auto; }
+.pv-dialog::backdrop { background: rgba(10, 14, 30, .72); }
+.pv-dialog img { display: block; width: 100%; height: auto; cursor: zoom-out; }
+@media (max-width: 700px) { .pv-dialog { width: 100vw; max-height: 100vh; border-radius: 0; } .pv-dialog img { width: 1000px; max-width: none; } } /* phones: real size, pan sideways */
+.pv-dialog-close { position: fixed; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(10, 14, 30, .78); color: #fff; font: 600 22px/1 var(--pv-font); cursor: pointer; z-index: 1; }
+.pv-dialog-close:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
+/* ---- Mini tour: <div class="pv-tour" data-pv-tour data-cur="1"> stage + <ol class="pv-steps">. In the stage,
+   data-show="2 3" shows an element only on those steps, data-glow="2" rings it on step 2. ---- */
+.pv-tour { margin: 24px 0; font-family: var(--pv-font); }
+.pv-stage { position: relative; overflow: hidden; border: 1px solid var(--pv-line); border-radius: var(--pv-radius); background: var(--pv-soft); }
+.pv-stage * { pointer-events: none; }
+.pv-steps { margin: 12px 0 0; padding-left: 1.4em; }
+.pv-steps li { margin: 4px 0; }
+.pv-nav { display: none; }
+.pv-tour[data-pv-ready] .pv-steps { list-style: none; padding: 0; min-height: 3em; }
+.pv-tour[data-pv-ready] .pv-steps li:not([aria-current]) { display: none; }
+.pv-tour[data-pv-ready] .pv-nav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.pv-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pv-count { margin-right: auto; font-size: 14px; font-weight: 600; color: var(--pv-muted); }
+.pv-nav button { min-width: 44px; min-height: 44px; padding: 0 16px; border: 1px solid var(--pv-line); border-radius: 999px; background: var(--pv-paper); color: var(--pv-ink); font: 600 15px var(--pv-font); cursor: pointer; }
+.pv-nav button[data-pv-next] { background: var(--pv-ink); border-color: var(--pv-ink); color: var(--pv-paper); }
+.pv-nav button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.pv-nav button:focus-visible { outline: 3px solid var(--pv-accent); outline-offset: 2px; }
+.pv-tour[data-cur="1"] [data-show]:not([data-show~="1"]), .pv-tour[data-cur="2"] [data-show]:not([data-show~="2"]),
+.pv-tour[data-cur="3"] [data-show]:not([data-show~="3"]), .pv-tour[data-cur="4"] [data-show]:not([data-show~="4"]),
+.pv-tour[data-cur="5"] [data-show]:not([data-show~="5"]), .pv-tour[data-cur="6"] [data-show]:not([data-show~="6"]) { display: none !important; }
+.pv-tour[data-cur="1"] [data-glow~="1"], .pv-tour[data-cur="2"] [data-glow~="2"], .pv-tour[data-cur="3"] [data-glow~="3"],
+.pv-tour[data-cur="4"] [data-glow~="4"], .pv-tour[data-cur="5"] [data-glow~="5"], .pv-tour[data-cur="6"] [data-glow~="6"],
+.pv-mock [data-glow~="all"] { box-shadow: 0 0 0 2px var(--pv-glow), 0 0 0 7px color-mix(in srgb, var(--pv-glow) 28%, transparent); border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pv-tour [data-glow] { transition: box-shadow .25s ease; }
+}
+
+/* ---- Mock primitives (a drawn product screen; compose them, add product CSS on top) ---- */
+.pv-mock { font-family: var(--pv-font); color: var(--pv-ink); font-size: 14px; line-height: 1.45; text-align: left; -webkit-font-smoothing: antialiased; }
+.pv-mock *, .pv-mock *::before, .pv-mock *::after { box-sizing: border-box; }
+.pv-mock p, .pv-mock h1, .pv-mock h2, .pv-mock h3, .pv-mock ul { margin: 0; }
+.pv-window { overflow: hidden; border: 1px solid var(--pv-line); border-radius: var(--pv-radius); background: var(--pv-paper); box-shadow: 0 10px 30px -14px rgba(20, 24, 40, .25); }
+.pv-bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--pv-line); background: var(--pv-soft); color: var(--pv-muted); font-size: 13px; }
+.pv-bar::before { content: ""; width: 52px; height: 12px; flex: none; background: radial-gradient(circle 6px at 6px 6px, #ff5f57 98%, transparent) 0 0 / 20px 12px repeat-x; }
+.pv-url { flex: 1; max-width: 420px; margin: 0 auto; padding: 4px 12px; border-radius: 999px; background: var(--pv-paper); text-align: center; }
+.pv-row { display: flex; gap: 12px; align-items: center; }
+.pv-col { display: flex; flex-direction: column; gap: 12px; }
+.pv-grow { flex: 1; min-width: 0; }
+.pv-pad { padding: 20px; }
+.pv-side { flex: none; width: 300px; align-self: stretch; }
+.pv-card { padding: 14px; border: 1px solid var(--pv-line); border-radius: 10px; background: var(--pv-paper); }
+.pv-muted { color: var(--pv-muted); }
+.pv-small { font-size: 12px; }
+.pv-strong { font-weight: 600; }
+.pv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 16px; border: 1px solid var(--pv-line); border-radius: 999px; background: var(--pv-paper); color: var(--pv-ink); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.pv-btn--primary { background: var(--pv-accent); border-color: var(--pv-accent); color: var(--pv-accent-ink); }
+.pv-btn--quiet { border-color: transparent; background: transparent; color: var(--pv-accent); }
+.pv-input { min-height: 40px; padding: 9px 12px; border: 1px solid var(--pv-line); border-radius: 8px; background: var(--pv-paper); color: var(--pv-ink); }
+.pv-input:empty::before { content: attr(data-placeholder); color: var(--pv-muted); }
+.pv-label { display: block; margin-bottom: 4px; font-size: 12px; color: var(--pv-muted); }
+.pv-col > .pv-chip, .pv-col > .pv-btn { align-self: flex-start; }
+.pv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--pv-soft); font-size: 12px; font-weight: 600; }
+.pv-line { height: 8px; border-radius: 4px; background: var(--pv-line); }
+.pv-pin { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--pv-glow); color: #fff; font: 700 13px/1 var(--pv-font); box-shadow: 0 0 0 3px #fff; }
+.pv-cursor { position: absolute; width: 22px; height: 22px; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l16 10-7 1.5L9.5 21z' fill='%23111' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E"); }
