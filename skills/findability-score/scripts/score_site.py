@@ -420,7 +420,7 @@ def score_site(c: dict, assume_indexable: bool = False, city: str = "", speed: d
     first = (home.title + " " + " ".join(home.headings[:1]) + " " + " ".join(home.words[:120])).lower()
     res["place"] = (1.0 if city and city.lower() in first else 0.0, city)
     multi = any(len(p.hreflang) >= 2 for p in pp) or len({p.lang[:2] for p in pp if p.lang}) > 1 or any(
-        "/en" in urlparse(p["url"]).path for p in ok)
+        re.match(r"/en(/|$)", urlparse(p["url"]).path) for p in ok)  # not /endodontie
     if multi:
         linked = sum(1 for p in pp if len(p.hreflang) >= 2)
         res["hreflang"] = (linked / len(pp) if pp else 0.0, f"{linked}/{len(pp)}")
