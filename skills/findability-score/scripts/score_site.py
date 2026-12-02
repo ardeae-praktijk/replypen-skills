@@ -15,7 +15,9 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -441,16 +443,26 @@ def totals(s: dict) -> dict:
             "parts": {k: v for k, v in parts.items() if v is not None}}
 
 
+def chrome_env() -> dict:
+    """Lighthouse finds an installed Chrome; on a WSL/Linux box without one, point it at Playwright's Chromium."""
+    env = dict(os.environ)
+    if not env.get("CHROME_PATH") and not any(shutil.which(n) for n in ("google-chrome", "chromium", "chromium-browser")):
+        bundled = sorted(Path.home().glob(".cache/ms-playwright/chromium-*/chrome-linux*/chrome"))
+        if bundled:
+            env["CHROME_PATH"] = str(bundled[-1])
+    return env
+
+
 def lighthouse(url: str, runs: int) -> dict | None:
     """Median mobile Lighthouse performance over `runs` runs (local Chrome, simulated 4G throttling)."""
-    got = []
+    got, env = [], chrome_env()
     for _ in range(runs):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "lh.json"
             cmd = ["pnpm", "dlx", "lighthouse@12.8.2", url, "--quiet", "--only-categories=performance",
                    "--output=json", f"--output-path={out}", "--chrome-flags=--headless=new --no-sandbox"]
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=240, env=env)
                 lh = json.loads(out.read_text())
                 got.append((float(lh["categories"]["performance"]["score"]),
                             lh["audits"]["largest-contentful-paint"]["numericValue"] / 1000,
