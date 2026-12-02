@@ -30,6 +30,9 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 
 BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36 findability-score/1.0"
+# Some hosts drop a Python client that claims to be Chrome (TLS fingerprint ≠ UA; iserna.be 2026-12) while serving
+# crawlers fine: without a retry the whole old site scores "unreachable".
+PLAIN_UA = "findability-score/1.0"
 # User agents the big answer engines and search engines crawl with (robots.txt names + a realistic UA string).
 AI_FETCHERS = {
     "GPTBot": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)",
@@ -50,7 +53,15 @@ TIMEOUT = 20
 
 
 def fetch(url: str, ua: str = BROWSER_UA, method: str = "GET") -> dict:
-    """{'url' (after redirects), 'status' (0 = no answer), 'headers', 'body', 'bytes', 'ttfb'}; never raises."""
+    """{'url' (after redirects), 'status' (0 = no answer), 'headers', 'body', 'bytes', 'ttfb'}; never raises.
+    No answer to the browser UA → one retry as a plain client (see PLAIN_UA)."""
+    res = _fetch(url, ua, method)
+    if res["status"] == 0 and ua == BROWSER_UA and "not http(s)" not in res.get("error", ""):
+        res = _fetch(url, PLAIN_UA, method)
+    return res
+
+
+def _fetch(url: str, ua: str, method: str) -> dict:
     t0 = time.monotonic()
     try:
         if urlparse(url).scheme not in ("http", "https"):

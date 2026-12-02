@@ -73,6 +73,25 @@ class RobustnessTest(unittest.TestCase):
         self.assertEqual(s.fetch("file:///etc/passwd")["status"], 0)
         self.assertEqual(s.fetch("http://[bad")["status"], 0)
 
+    def test_dropped_browser_ua_retries_as_plain_client(self):
+        seen, real = [], s._fetch
+
+        def fake(url, ua, method):
+            seen.append(ua)
+            ok = ua == s.PLAIN_UA
+            return {"url": url, "status": 200 if ok else 0, "headers": {}, "body": "", "bytes": 0, "ttfb": 0,
+                    **({} if ok else {"error": "Remote end closed connection"})}
+
+        s._fetch = fake
+        try:
+            self.assertEqual(s.fetch("https://x.example/")["status"], 200)
+            self.assertEqual(seen, [s.BROWSER_UA, s.PLAIN_UA])
+            seen.clear()
+            self.assertEqual(s.fetch("https://x.example/", ua=s.AI_FETCHERS["GPTBot"])["status"], 0)
+            self.assertEqual(len(seen), 1)  # bot UAs are measured as-is
+        finally:
+            s._fetch = real
+
 
 class RenderTest(unittest.TestCase):
     def test_headline_follows_the_measurement(self):
