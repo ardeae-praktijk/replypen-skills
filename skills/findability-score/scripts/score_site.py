@@ -101,7 +101,7 @@ class Page(HTMLParser):
         self.imgs: list[dict] = []
         self.links: list[str] = []
         self.ld: list[str] = []
-        self.summaries = 0
+        self.summaries: list[str] = []  # <summary> texts: an FAQ only when they are questions
         self.accordions = 0  # CMS accordion items (class accordion / faq-item): an FAQ without <details>
         self.text: list[str] = []
         self._stack: list[str] = []
@@ -130,11 +130,9 @@ class Page(HTMLParser):
         elif tag == "script" and "ld+json" in a.get("type", ""):
             self._ld = True
             self._buf = []
-        elif tag == "summary":
-            self.summaries += 1
         if re.search(r"(^|\s)(accordion|accordion-item|faq-item|faq-question)(\s|$)", a.get("class", "")):
             self.accordions += 1
-        if tag in ("title", "h1", "h2", "h3"):
+        if tag in ("title", "h1", "h2", "h3", "summary"):
             self._cap, self._buf = tag, []
             if tag == "h1":
                 self.h1 += 1
@@ -149,6 +147,8 @@ class Page(HTMLParser):
             txt = " ".join("".join(self._buf).split())
             if tag == "title":
                 self.title = txt
+            elif tag == "summary":
+                self.summaries.append(txt)
             else:
                 self.headings.append(txt)
             self._cap = None
@@ -410,7 +410,8 @@ def score_site(c: dict, assume_indexable: bool = False, city: str = "", speed: d
                   f"telefoon …{digits}" if digits else "geen telefoonnummer gevonden")
     res["contact_links"] = ((any(lnk.startswith("tel:") for lnk in home.links) +
                              any(lnk.startswith("mailto:") for p in pp for lnk in p.links)) / 2, "")
-    has_faq = any(p.summaries >= 3 or p.accordions >= 3 or sum(h.endswith("?") for h in p.headings) >= 3 for p in pp)
+    # "Lees meer" toggles (team bios) are <details> too: count only summaries that ask something.
+    has_faq = any(sum(t.endswith("?") for t in p.summaries) >= 3 or p.accordions >= 3 or sum(h.endswith("?") for h in p.headings) >= 3 for p in pp)
     res["faq"] = (1.0 if has_faq else 0.0, "")
     res["faq_schema"] = (1.0 if any("FAQPage" in types(o) for o in objs) else 0.0, "")
     res["depth"] = (frac(len(p.words) >= 200 for p in pp), f"gem. {sum(len(p.words) for p in pp) // max(len(pp), 1)} woorden")
@@ -462,7 +463,9 @@ def lighthouse(url: str, runs: int) -> dict | None:
             cmd = ["pnpm", "dlx", "lighthouse@12.8.2", url, "--quiet", "--only-categories=performance",
                    "--output=json", f"--output-path={out}", "--chrome-flags=--headless=new --no-sandbox"]
             try:
-                r = subprocess.run(cmd, capture_output=True, text=True, timeout=240, env=env)
+                # cwd=d: on WSL chrome-launcher makes its profile dir from a Windows LOCALAPPDATA path,
+                # relative to the cwd (pnpm reads $PWD); here it lands in the temp dir instead of the caller's folder.
+                r = subprocess.run(cmd, capture_output=True, text=True, timeout=240, env={**env, "PWD": d}, cwd=d)
                 lh = json.loads(out.read_text())
                 got.append((float(lh["categories"]["performance"]["score"]),
                             lh["audits"]["largest-contentful-paint"]["numericValue"] / 1000,
