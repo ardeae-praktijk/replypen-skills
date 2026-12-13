@@ -14,6 +14,7 @@ case "$*" in
   "--help") printf 'Usage:\\n  rp [command]\\n\\nStart:\\n  run         Runs\\n  project     Projects\\n\\nGlobal Flags:\\n      --project string   scope\\n' ;;
   "run --help") printf 'Usage:\\n  rp run [flags]\\n  rp run [command]\\n\\nAvailable Commands:\\n  inspect     Inspect a link\\n' ;;
   "run inspect --help") printf 'Usage:\\n  rp run inspect <link> [flags]\\n' ;;
+  "run get --help") printf 'Usage:\\n  rp run inspect <link> [flags]\\n' ;;
   "project --help") printf 'Usage:\\n  rp project [command]\\n\\nAvailable Commands:\\n  action-settings Long name\\n' ;;
   "--version") echo "rp version 9.9.9" ;;
   *) printf 'Usage:\\n  rp x [flags]\\n' ;;
@@ -45,7 +46,7 @@ def run(layout, entry):
 
 def test_clean_wrapper_passes(layout):
     errors, warns = run(layout, '# replypen\n\nSee [leaf](leaf.md#run-a-check), `rp run inspect \'<link>\'`, '
-                                '`rp --project p project action-settings`, [kit](https://github.com/x/y).\n')
+                                '`rp --project p project action-settings`, `rp run get x`, [kit](https://github.com/x/y).\n')
     assert errors == [] and warns == []
 
 
@@ -53,6 +54,7 @@ def test_clean_wrapper_passes(layout):
     ('[x](missing.md)', 'broken link missing.md'),
     ('[x](leaf.md#nope)', 'missing anchor leaf.md#nope'),
     ('[x](#nope)', 'missing anchor #nope'),
+    ('[x][r]\n\n[r]: removed.md', 'broken link removed.md'),
     ('open https://app.replypen.com/runs/1?t=abcdefghijklmnopqrstuvwx', 'share token'),
     ('`rp run nosuch`', 'unknown command `rp run nosuch`'),
     ('```sh\nrp --project p bogus | jq\n```', 'unknown command `rp bogus`'),
@@ -69,7 +71,7 @@ def test_links_inside_code_are_examples(layout):
 
 @pytest.mark.parametrize('text, needle', [
     ('line\n' * (wc.ENTRY_MAX + 1), 'lines > 80'),
-    ('A rule (PJ, 2026-11-25): reason.', 'who/when stamp'),
+    ('A rule (AB, 2025-01-02): reason.', 'who/when stamp'),
     ('`rp run inspect a`\n`rp run inspect a`\n`rp run inspect a`', 'appears 3x'),
     ('A shared paragraph that every project could use unchanged and therefore lives in the core only, never in a '
      'wrapper copy of it.', 'copied from the core'),
@@ -91,3 +93,7 @@ def test_default_targets_skip_core(layout):
     core, wrapper, _ = layout
     (wrapper / 'SKILL.md').write_text('# replypen\n')
     assert wc.default_targets(core) == [wrapper]
+
+
+def test_missing_explicit_dir_fails(tmp_path):
+    assert wc.main([str(tmp_path / 'typo'), '--no-rp']) == 1

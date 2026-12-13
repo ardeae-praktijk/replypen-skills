@@ -25,9 +25,9 @@ REPEAT_MAX = 2  # the same rp command line may appear this often per wrapper
 COPY_MIN_CHARS = 120  # a paragraph this long found verbatim in the core counts as copied
 
 CORE = Path(__file__).resolve().parents[1]
-LINK = re.compile(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)')
+LINK = re.compile(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)|^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)')
 TOKEN = re.compile(r'(?:[?&]t=|/s/)[A-Za-z0-9_-]{16,}')
-STAMP = re.compile(r'(?:\b[A-Z]{2,3}|\([A-Z][a-z]+),?\s+20\d\d-\d\d-\d\d\b')  # "(PJ, 2026-11-25" / "PJ 2026-12-04"
+STAMP = re.compile(r'(?:\b[A-Z]{2,3}|\([A-Z][a-z]+),?\s+20\d\d-\d\d-\d\d\b')  # "(AB, 2025-01-02" / "AB 2025-01-02"
 FENCE = re.compile(r'^\s*(```|~~~)')
 CODE_SPAN = re.compile(r'`([^`\n]+)`')
 RP_START = re.compile(r'(?:^|(?<=[\s;|&(]))(?:rp|rc)\s+\S')
@@ -112,6 +112,13 @@ class Rp:
                     self.value_flags.update(f for f in m.groups() if f)
         return frozenset(children), takes_args
 
+    @lru_cache(maxsize=None)
+    def alias(self, path: tuple[str, ...], tok: str) -> str | None:
+        """The child `tok` aliases: its own help shows `rp <path> <child>` where an unknown word shows the parent's."""
+        res = subprocess.run([self.exe, *path, tok, '--help'], capture_output=True, text=True, timeout=20)
+        m = re.search(r'^Usage:\n  ' + re.escape(' '.join(['rp', *path])) + r' ([a-z][\w-]*)', res.stdout, re.M)
+        return m.group(1) if m and m.group(1) in self.node(path)[0] else None
+
     def unknown(self, tokens: list[str]) -> str | None:
         """The first unknown subcommand word in `rp <tokens>`, else None."""
         path: list[str] = []
@@ -130,6 +137,10 @@ class Rp:
                 path.append(tok)
                 continue
             if children and not takes_args and re.fullmatch(r'[a-z][a-z0-9-]*', tok):
+                real = self.alias(tuple(path), tok)
+                if real:
+                    path.append(real)
+                    continue
                 return ' '.join(['rp', *path, tok])
             return None
         return None
@@ -168,7 +179,7 @@ def check(targets: list[Path], rp: Rp | None, core: Path = CORE):
                 warns.append(f'{rel}: {len(lines)} lines > {budget}')
             prose = strip_code(lines)
             for i, line in enumerate(prose, 1):
-                for target in LINK.findall(line):
+                for target in filter(None, (a or b for a, b in LINK.findall(line))):
                     if '://' in target or target.startswith('mailto:'):
                         continue
                     file_part, _, anchor = target.partition('#')
@@ -220,7 +231,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument('dirs', nargs='*', type=Path, help='wrapper skill dirs (default: sibling replypen* skills)')
     ap.add_argument('--no-rp', action='store_true', help='skip the command check')
     args = ap.parse_args(argv)
-    targets = args.dirs or default_targets()
+    targets = [d.resolve() for d in args.dirs] or default_targets()
+    missing = [str(t) for t in targets if not (t / 'SKILL.md').is_file()]
+    if missing:
+        print(f'not a skill dir (no SKILL.md): {", ".join(missing)}', file=sys.stderr)
+        return 1
     if not targets:
         print('no replypen* wrapper skill found next to the core', file=sys.stderr)
         return 1
