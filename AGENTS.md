@@ -16,6 +16,7 @@ Rules:
   as the only place to edit it: consumers commit copies that every refresh overwrites.
 - Link check before committing: every relative Markdown link resolves, external links open:
   `for f in $(git ls-files '*.md'); do grep -oE '\]\([^)#]+' "$f" | cut -c3- | grep -v '://' | while read -r l; do [ -e "$(dirname "$f")/$l" ] || echo "BROKEN $f -> $l"; done; done`
+- `replypen-core` also passes its own wrapper check: `python3 skills/replypen-core/scripts/wrapper_check.py skills/replypen-core`.
 - Install check: `pnpm dlx skills add replypen/replypen-skills -s replypen-core -y` in a scratch
   dir yields `.agents/skills/replypen-core/` and a `skills-lock.json` entry.
 

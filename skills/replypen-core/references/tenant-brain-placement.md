@@ -34,6 +34,6 @@ customer's own configuration: change it only where the wrapper allows, with the 
 
 ## Removing the tenant brain line
 
-Clone the tenant brain (`rp dev brain clone <project> --tenant <slug> --temp`, or its GitHub repo),
-delete the line, commit with the moved-to target and the source run id in the message, publish
-(`rp dev brain publish --help`). Only after the setting or project brain change is live.
+Only after the setting or project brain change is live. Edit the tenant brain per the kit's
+[tenant brain recipe](https://github.com/replypen/replypen-brain-skills/blob/main/docs/tenant-brain.md):
+delete the line, and name the moved-to target and the source run id in the commit message.

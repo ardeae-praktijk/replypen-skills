@@ -15,9 +15,9 @@ Repo-local (tracked copy under `.agents/skills/replypen-core` plus `skills-lock.
 pnpm dlx skills add replypen/replypen-skills -s replypen-core -y
 ```
 
-Then add a thin project wrapper skill `replypen` next to it that owns your local config: project
-and tenant names, ticket list ids, who owns the brain, which writes are allowed. The core is
-replaced on update, so nothing project-specific lives in it.
+Then add a thin project wrapper skill `replypen` next to it that owns your local config (project and tenant
+names, ticket list ids, brain owner, allowed writes); the core is replaced on update. What a wrapper holds and
+the check that keeps it clean: [wrapper.md](skills/replypen-core/references/wrapper.md).
 
 The `rp` CLI (`rc` is an alias): `brew install --cask replypen/tap/rp` (macOS) or see
 [replypen-cli](https://github.com/replypen/replypen-cli#install).
