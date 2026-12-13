@@ -5,7 +5,8 @@ description: >-
   URL on app.replypen.com (`/runs/<uuid>?t=…`), a pasted chat share link (`/s/<token>`, often with
   "this I want differently"), an auto-filed ReplyPen escalation ticket (e.g. in
   ClickUp, marker `replypen-run:<uuid>`), need a narrow production read the trace doesn't answer, or
-  must route a finding (product fix, brain gap, expected behaviour). Covers the `rp` CLI drill ladder.
+  must route a finding (product fix, brain gap, expected behaviour), or clean up the project's `replypen`
+  wrapper skill (monthly hygiene pass, `wrapper_check.py`). Covers the `rp` CLI drill ladder.
   Read the project's `replypen` wrapper first; it owns names, tenants, list ids and policy.
 ---
 
