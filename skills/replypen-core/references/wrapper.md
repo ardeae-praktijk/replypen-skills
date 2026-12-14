@@ -18,8 +18,17 @@ and is linked, never copied.
   (`rp project mailbox mode <id> off`). A staff-originated ReplyPen mail (`origin: originate`) is fine.
   Not every own mailbox is a support inbox: a personal one kept live as a deliberate ReplyPen trial stays
   on. The operator's private mailbox list names each one; read it before switching anything off.
-- A brain file holds only what a customer may read. Nothing staff-only goes into it, so nothing needs
-  hiding (`surfaces:` stays for real per-surface differences, e.g. chat vs a sold mail lane).
+- **The brain is a virtual employee**, not a FAQ. It keeps everything that helps it work out with the
+  customer what is going on, and it knows what staff can do that it cannot: "I can't fix a login lockout
+  here, but our staff have a recipe; I'll hand it over with your account email and what you see". Keep
+  per case: the symptoms, the likely causes, what the customer can do, what only staff can do (one line),
+  and what to gather for the handover.
+- **The wrapper keeps the staff execution**: how staff carry out what the brain only names (write sets,
+  SQL, actions a human approves, code pointers) and internal judgement the customer must not read as a
+  promise (refund or goodwill policy, which mistakes are ours). The brain names the step; the wrapper
+  holds the recipe and links the brain case.
+- Before moving text out of a brain, show the owner the concrete paragraphs (keep / to wrapper / keep a
+  one-line hint) and move only what they confirm.
 - Exception: a script that needs production credentials lives in the brain (it runs on the box via
   `rp dev console bash run`); its doc says it is operator-only and carries `surfaces: [console]`.
 
