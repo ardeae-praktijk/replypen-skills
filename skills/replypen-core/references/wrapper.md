@@ -16,6 +16,8 @@ and is linked, never copied.
   not in a staff brain or a staff-only brain file. Our own support inboxes have no ReplyPen watch
   (`rp project mailbox ls` → `mode: off`); one found `live` or `shadow` is a leftover: switch it off
   (`rp project mailbox mode <id> off`). A staff-originated ReplyPen mail (`origin: originate`) is fine.
+  Not every own mailbox is a support inbox: a personal one kept live as a deliberate ReplyPen trial stays
+  on. The operator's private mailbox list names each one; read it before switching anything off.
 - A brain file holds only what a customer may read. Nothing staff-only goes into it, so nothing needs
   hiding (`surfaces:` stays for real per-surface differences, e.g. chat vs a sold mail lane).
 - Exception: a script that needs production credentials lives in the brain (it runs on the box via
