@@ -13,8 +13,9 @@ and is linked, never copied.
 | **Coding agent** (Claude Code, T3) with the wrapper | Our staff: our own support inbox (mailbox review, chat handovers), harder cases, ops, development | The wrapper; links into the brain for what customers are told, never copies it |
 
 - Our own support mail is a coding-agent job, never a ReplyPen run: a staff rule belongs in the wrapper,
-  not in a staff brain or a staff-only brain file. A ReplyPen watch on our own support inbox is a leftover
-  to switch off.
+  not in a staff brain or a staff-only brain file. Our own support inboxes have no ReplyPen watch
+  (`rp project mailbox ls` → `mode: off`); one found `live` or `shadow` is a leftover: switch it off
+  (`rp project mailbox mode <id> off`). A staff-originated ReplyPen mail (`origin: originate`) is fine.
 - A brain file holds only what a customer may read. Nothing staff-only goes into it, so nothing needs
   hiding (`surfaces:` stays for real per-surface differences, e.g. chat vs a sold mail lane).
 - Exception: a script that needs production credentials lives in the brain (it runs on the box via
