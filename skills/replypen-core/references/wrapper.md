@@ -35,6 +35,9 @@ and product workflows. These never move to the core or the kit.
 
 ## The pass (monthly, or after a big change)
 
+One pass per consumer repo: its wrapper and the brain(s) that wrapper names. Ask for it as "the wrapper
+hygiene pass on <repo>".
+
 1. Run the check from the consumer repo; fix every ERROR:
    `python3 .agents/skills/replypen-core/scripts/wrapper_check.py` (all sibling `replypen*` skills;
    or name dirs). ERROR: a dead relative link or anchor, a share token, an `rp` command the installed
@@ -48,6 +51,10 @@ and product workflows. These never move to the core or the kit.
 3. **Move, never drop.** Before editing, list every normative sentence (never, always, must, only,
    "not a finding"); after, each maps to a line in the new tree or to the owner it now links. A cut
    rule names its new home.
+   A case rule a run needs (symptom, cause, what to tell the customer) that the brain lacks moves
+   into the brain case in the same pass ([brain-publish](https://github.com/replypen/replypen-brain-skills/blob/main/skills/brain-publish/SKILL.md),
+   a tenant fact to its profile key); the leaf keeps the code pointer and links the case. Never park
+   it as a later to-do list.
 4. No who/when stamps; keep the reason. A date stays only when it is operative (a deadline, a cutover).
 5. Cold read: a fresh agent with only a task sentence and the repo must reach the right file and
    command within the entry plus two leaves, and the command must run.
