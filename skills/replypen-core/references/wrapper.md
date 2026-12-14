@@ -5,6 +5,17 @@ DNA on top of this core: names, homes, policy, routing. Anything another project
 lives in this core or the public kit ([replypen-brain-skills](https://github.com/replypen/replypen-brain-skills))
 and is linked, never copied.
 
+## Wrapper or brain: who executes it
+
+| Knowledge used by | Home |
+|---|---|
+| A ReplyPen run: customer chat, inbox drafts a human reviews, phone | The product's brain. Staff-only parts carry `surfaces:` so customer surfaces (`chat`) never see them |
+| Only a coding-agent session (staff investigation, ops, development) | The wrapper. No separate staff brain for staff-only knowledge |
+| A script that needs production credentials | The brain (it runs on the box via `rp dev console bash run`), even when only staff call it; the wrapper links it |
+
+The audience doesn't decide the home; the executor does: an inbox draft is staff-reviewed but runs in
+ReplyPen, so its rules live in the brain.
+
 ## Entry (`SKILL.md`, ≤ 80 lines)
 
 - The project(s), tenants and brains, with who owns each brain.
