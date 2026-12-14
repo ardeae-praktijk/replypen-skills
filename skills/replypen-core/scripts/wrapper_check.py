@@ -37,7 +37,7 @@ NON_COMMAND_SECTIONS = {'Usage', 'Flags', 'Global Flags', 'Examples', 'Aliases'}
 
 def slug(heading: str) -> str:
     """GitHub heading anchor."""
-    text = re.sub(r'[`*_\[\]()]', '', heading.strip().lower())
+    text = re.sub(r'[`*\[\]()]', '', heading.strip().lower())
     text = re.sub(r'[^\w\- ]', '', text)
     return text.replace(' ', '-')
 

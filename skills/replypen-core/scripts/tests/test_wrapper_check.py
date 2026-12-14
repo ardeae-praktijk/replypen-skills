@@ -97,3 +97,8 @@ def test_default_targets_skip_core(layout):
 
 def test_missing_explicit_dir_fails(tmp_path):
     assert wc.main([str(tmp_path / 'typo'), '--no-rp']) == 1
+
+
+def test_slug_keeps_underscores_like_github():
+    assert wc.slug('Stop a running restore (`restore_cleanup`)') == 'stop-a-running-restore-restore_cleanup'
+    assert wc.slug('**Bold** [link](x) heading') == 'bold-linkx-heading'
