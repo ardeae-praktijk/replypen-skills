@@ -5,16 +5,20 @@ DNA on top of this core: names, homes, policy, routing. Anything another project
 lives in this core or the public kit ([replypen-brain-skills](https://github.com/replypen/replypen-brain-skills))
 and is linked, never copied.
 
-## Wrapper or brain: who executes it
+## Brain or wrapper: which tool serves whom
 
-| Knowledge used by | Home |
-|---|---|
-| A ReplyPen run: customer chat, inbox drafts a human reviews, phone | The product's brain. Staff-only parts carry `surfaces:` so customer surfaces (`chat`) never see them |
-| Only a coding-agent session (staff investigation, ops, development) | The wrapper. No separate staff brain for staff-only knowledge |
-| A script that needs production credentials | The brain (it runs on the box via `rp dev console bash run`), even when only staff call it; the wrapper links it |
+| Tool | Serves | Home of its knowledge |
+|---|---|---|
+| **ReplyPen run** (the brain) | Customers self-serving: in-app chat, and mail or phone only where that is the product we sell (a practice's or tenant's own mailbox) | The product's brain |
+| **Coding agent** (Claude Code, T3) with the wrapper | Our staff: our own support inbox (mailbox review, chat handovers), harder cases, ops, development | The wrapper; links into the brain for what customers are told, never copies it |
 
-The audience doesn't decide the home; the executor does: an inbox draft is staff-reviewed but runs in
-ReplyPen, so its rules live in the brain.
+- Our own support mail is a coding-agent job, never a ReplyPen run: a staff rule belongs in the wrapper,
+  not in a staff brain or a staff-only brain file. A ReplyPen watch on our own support inbox is a leftover
+  to switch off.
+- A brain file holds only what a customer may read. Nothing staff-only goes into it, so nothing needs
+  hiding (`surfaces:` stays for real per-surface differences, e.g. chat vs a sold mail lane).
+- Exception: a script that needs production credentials lives in the brain (it runs on the box via
+  `rp dev console bash run`); its doc says it is operator-only and carries `surfaces: [console]`.
 
 ## Entry (`SKILL.md`, ≤ 80 lines)
 
@@ -62,7 +66,7 @@ hygiene pass on <repo>".
 3. **Move, never drop.** Before editing, list every normative sentence (never, always, must, only,
    "not a finding"); after, each maps to a line in the new tree or to the owner it now links. A cut
    rule names its new home.
-   A case rule a run needs (symptom, cause, what to tell the customer) that the brain lacks moves
+   A customer-facing case rule (symptom, cause, what to tell the customer) that the brain lacks moves
    into the brain case in the same pass ([brain-publish](https://github.com/replypen/replypen-brain-skills/blob/main/skills/brain-publish/SKILL.md),
    a tenant fact to its profile key); the leaf keeps the code pointer and links the case. Never park
    it as a later to-do list.
