@@ -1,11 +1,11 @@
-{%- assign s = site -%}
 {%- comment -%}
   ReplyPen visitor statistics (in <head>), after consent.html so the consent state is known. Off unless
   _data/site.yml sets stats: baseline | full | consent. The beacon carries the page's build-time permalink (page.url),
   never the address bar; front matter `stats_path` overrides it (404.html: /404). Recipe: website-dev references/stats.md.
+  Reads `site.` directly: an assign here would leak into the including layout (liquidjs), where `s` may be a style.
 {%- endcomment -%}
-{%- if s.stats == "baseline" or s.stats == "full" or s.stats == "consent" %}
-  {%- capture cfg -%}{"mode": {{ s.stats | jsonify }}, "endpoint": {{ s.stats_endpoint | jsonify }}, "site_url": {{ s.url | jsonify }}, "path": {{ stats_path | default: page.url | jsonify }}}{%- endcapture %}
+{%- if site.stats == "baseline" or site.stats == "full" or site.stats == "consent" %}
+  {%- capture cfg -%}{"mode": {{ site.stats | jsonify }}, "endpoint": {{ site.stats_endpoint | jsonify }}, "site_url": {{ site.url | jsonify }}, "path": {{ stats_path | default: page.url | jsonify }}}{%- endcapture %}
   <meta name="stats-config" content="{{ cfg | escape }}">
   <script src="/assets/pulse.js" defer></script>
 {%- endif %}
