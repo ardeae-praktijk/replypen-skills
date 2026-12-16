@@ -278,7 +278,9 @@ class Images:
             return f"{self.prefix}img/{name}.svg"
         from PIL import Image
         with Image.open(src) as im:
-            im = im.convert("RGB")
+            # a transparent logo keeps its alpha (WebP has it); RGB would paint it black
+            alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+            im = im.convert("RGBA" if alpha else "RGB")
             if crop:
                 h = round(im.width * crop[1] / crop[0])
                 im = im.crop((0, 0, im.width, min(h, im.height)))
