@@ -2,9 +2,11 @@
 name: replypen-core
 description: >-
   Developer investigation of ReplyPen runs from your own product repo. Use when you receive a run-trace
-  URL on app.replypen.com (`/runs/<uuid>?t=…`), an auto-filed ReplyPen escalation ticket (e.g. in
+  URL on app.replypen.com (`/runs/<uuid>?t=…`), a pasted chat share link (`/s/<token>`, often with
+  "this I want differently"), an auto-filed ReplyPen escalation ticket (e.g. in
   ClickUp, marker `replypen-run:<uuid>`), need a narrow production read the trace doesn't answer, or
-  must route a finding (product fix, brain gap, expected behaviour). Covers the `rp` CLI drill ladder.
+  must route a finding (product fix, brain gap, expected behaviour), or clean up the project's `replypen`
+  wrapper skill (monthly hygiene pass, `wrapper_check.py`). Covers the `rp` CLI drill ladder.
   Read the project's `replypen` wrapper first; it owns names, tenants, list ids and policy.
 ---
 
@@ -37,8 +39,14 @@ project-scoped read or change, obtain the project's scope and policy; never gues
 | You have / need | Read |
 | --- | --- |
 | A run link or an escalation ticket | [run-investigation.md](references/run-investigation.md) |
+| A chat share link (`/s/<token>`) plus what should change | [shared-chat.md](references/shared-chat.md) |
 | A production fact the trace doesn't show | [production-reads.md](references/production-reads.md) |
 | A decided diagnosis to hand back | [finding-handoff.md](references/finding-handoff.md) |
+| Tenant brain lessons that belong in a setting or the project brain | [tenant-brain-placement.md](references/tenant-brain-placement.md) |
+| Writing or cleaning up the project's `replypen` wrapper (shape, monthly check) | [wrapper.md](references/wrapper.md) |
+
+Any pasted ReplyPen link (run, shared chat, bare share token): `rp run inspect '<link>'` first, never the
+HTML page. It names the project and tenant and writes an index to read before the full dump.
 
 Command truth: `rp <cmd> --help`. This skill keeps examples few on purpose.
 

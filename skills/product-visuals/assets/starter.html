@@ -1,0 +1,31 @@
+<!-- Starter product visual: copy to <site>/visuals/<screen>-<task>.html, keep the classes, change the words.
+     Fragment only (no <html>): the site includes it as-is, render.py wraps it for screenshots. Synthetic data only. -->
+<div class="pv-tour" data-pv-tour data-cur="1" data-pv-width="960" data-pv-css="">
+  <div class="pv-stage">
+    <div class="pv-mock pv-window">
+      <div class="pv-bar"><span class="pv-url">app.example.com/orders/1042</span></div>
+      <div class="pv-row pv-pad">
+        <div class="pv-col pv-grow">
+          <p class="pv-strong">Order #1042 · Northwind Coffee</p>
+          <div class="pv-line"></div><div class="pv-line"></div><div class="pv-line"></div>
+        </div>
+        <div class="pv-card pv-col pv-side">
+          <span class="pv-chip">Refund request</span>
+          <div>
+            <span class="pv-label">Reason</span>
+            <div class="pv-input" data-show="1" data-glow="1" data-placeholder="For example: arrived damaged"></div>
+            <div class="pv-input" data-show="2 3">Arrived damaged</div>
+          </div>
+          <span class="pv-btn pv-btn--primary" data-glow="2" data-show="1 2">Refund €24.00</span>
+          <span class="pv-chip" data-show="3" data-glow="3">✓ Refunded €24.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ol class="pv-steps">
+    <li>Type why the customer gets a refund.</li>
+    <li>Click <strong>Refund €24.00</strong>.</li>
+    <li>The order shows <strong>Refunded</strong>; the customer gets an email.</li>
+  </ol>
+</div>
+<!-- Product look (colours, fonts, app chrome) goes in the site's own stylesheet, named in data-pv-css. -->
