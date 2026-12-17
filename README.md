@@ -25,6 +25,7 @@ The `rp` CLI (`rc` is an alias): `brew install --cask replypen/tap/rp` (macOS) o
 | Skill | Use when |
 | --- | --- |
 | [replypen-core](skills/replypen-core/SKILL.md) | you got a run link / escalation ticket, need a narrow production read, or must route a finding |
+| [replypen-schema-change](skills/replypen-schema-change/SKILL.md) | a migration drops, renames or retypes a column/table ReplyPen may name; drafts stopped right after a deploy |
 | [website-dev](skills/website-dev/SKILL.md) | you change a ReplyPen-edited website repo: local build, look, link check, branch preview |
 | [help-search-tuneup](skills/help-search-tuneup/SKILL.md) | weekly: improve a help center's browser search from the visitor searches ReplyPen logs |
 | [product-visuals](skills/product-visuals/SKILL.md) | drawn product screens on a website: screenshots that enlarge, or a mini step-by-step tour, from one HTML source |
