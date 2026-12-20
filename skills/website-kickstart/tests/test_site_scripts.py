@@ -147,3 +147,23 @@ def test_proposal_page_monthly_teaser_replaces_findability_section(tmp_path):
     assert "(was niet in top 20)" in html and "4 van 6" in html and "1 foto doorsturen" in html
     assert "geen belofte" in html
     assert "Het volledige rapport, punt per punt" not in html  # the old findability section is replaced, not added
+
+
+def test_proposal_page_findability_last_moves_the_section_to_the_end(tmp_path):
+    import json
+    page = _load("proposal_page")
+    (tmp_path / "scores.json").write_text(json.dumps([
+        {"totals": {"google": 60, "ai": 50}, "speed": {"source": "lh", "lcp_s": 2.8}},
+        {"totals": {"google": 90, "ai": 95}, "speed": {"source": "lh", "lcp_s": 2.1}}]))
+    spec = {"tenant": "Praktijk Test", "by": "Acme", "lang": "nl", "layout": "primary",
+            "directions": [{"letter": "A", "name": "Vertrouwd", "url": "https://a.example/"},
+                           {"letter": "B", "name": "Anders", "url": "https://b.example/"}],
+            "findability": {"scores": "scores.json", "url": "https://fx.example/"}}
+    (tmp_path / "proposal.json").write_text(json.dumps(spec))
+    html = page.build(tmp_path / "proposal.json", tmp_path / "out", "").read_text()
+    assert html.index('id="fx-t"') < html.index('id="other-t"')  # default: right under the proposal
+    spec["findability_last"] = True
+    (tmp_path / "proposal.json").write_text(json.dumps(spec))
+    html = page.build(tmp_path / "proposal.json", tmp_path / "out", "").read_text()
+    assert html.count('id="fx-t"') == 1
+    assert html.index('id="slot-t"') < html.index('id="fx-t"') < html.index("</main>")  # after the closing call to action
