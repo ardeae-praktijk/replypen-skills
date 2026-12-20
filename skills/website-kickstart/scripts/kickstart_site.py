@@ -417,9 +417,23 @@ class Kickstart:
             raise StepFailed(f"{self.full_name} exists and is not a kickstart from this machine; "
                              "pass --adopt to take it over")
         self.save_state(repo_id=repo["id"])  # the repo is proven ours: claim the Worker before the deploy
+        detail += self.grant_editors()
         head = self.gh("GET", f"/repos/{self.full_name}/commits/main")
         self.s["head_sha"] = head["sha"] if head else None
         return detail + (f" @ {self.s['head_sha'][:8]}" if self.s["head_sha"] else "")
+
+    def grant_editors(self):
+        """The fleet entry's optional `editors_team` (a GitHub team in the org, e.g. everyone who edits its
+        sites) gets write on every repo this run creates or adopts, so nobody asks an org owner per new site.
+        Idempotent. Never fatal: a run by someone who is not repo admin only gets a hint."""
+        team = HOSTING.get(self.a.org, {}).get("editors_team")
+        if not team:
+            return ""
+        try:
+            self.gh("PUT", f"/orgs/{self.a.org}/teams/{team}/repos/{self.full_name}", {"permission": "push"})
+        except StepFailed as err:
+            return f" (team {team} not granted write, HTTP {err.status}: an org owner adds it)"
+        return "" if self.a.dry_run else f", team {team} can write"
 
     def cancel_template_runs(self):
         """Cancel the deploy run that generating the repo starts on the template's own commit. Until the

@@ -11,12 +11,13 @@ with `--fleet` (its wrapper scripts do that for you; ReplyPen's: `replypen-brain
 ```json
 {"hosting": {"<github org>": {"account_name": "…", "account_id": "<32 hex>", "workers_subdomain": "<sub>",
    "deploy_token_env": "<ENV>", "deploy_token_file": "~/.config/…/<file>.env", "replypen_project": "<p>",
-   "turnstile_sitekey": "<optional>"}},
+   "turnstile_sitekey": "<optional>", "editors_team": "<optional team slug>"}},
  "credit_lines": {"<project prefix>": {"name": "…", "text": "…", "html": "<div class=\"made-by\">…</div>",
    "css": ["/* one line per entry */", ".made-by{…}"]}}}
 ```
 
 `hosting` = one ReplyPen-managed Cloudflare account per customer GitHub org (self-service, `publish_report.py`);
+`editors_team` = a team in that org that gets write on every site repo the kickstart creates or adopts;
 `credit_lines` = the fixed line a company's sites carry (`made_by.py`), matched by ReplyPen project name prefix.
 Without `--fleet` a site gets no credit line and `--self-service` finds no hosting account.
 

@@ -63,6 +63,8 @@ class World:
         self.rc_repos = []
         self.org_vars, self.org_secrets = {}, set()  # org-level Actions settings shared with every repo
         self.org_admin_reads = True  # False: a plain org member (403 on the org's installations)
+        self.team_repos = set()  # (team slug, repo) granted write
+        self.team_refused = False  # True: the run is not repo admin (adopting a teammate's repo)
         self.selection = "selected"  # the ReplyPen App's repository_selection on the org
         self.redirects = {}  # old full_name -> new (GitHub keeps answering renamed repos)
         self.fail_once = set()  # (method, path prefix) answered 503 once
@@ -225,6 +227,12 @@ class World:
         if m := re.fullmatch(r"/repos/([^/]+/[^/]+)/actions/secrets/(\w+)", path):
             secrets = self.repos[m.group(1)]["secrets"]
             return (204, b"") if secrets.pop(m.group(2), None) else js({"message": "Not Found"}, 404)
+        if m := re.fullmatch(r"/orgs/([^/]+)/teams/([^/]+)/repos/([^/]+/[^/]+)", path):
+            assert method == "PUT" and body == {"permission": "push"}, (method, body)
+            if not self.org_admin_reads and self.team_refused:
+                return js({"message": "Must have admin rights to Repository."}, 403)
+            self.team_repos.add((m.group(2), m.group(3)))
+            return 204, b""
         if re.fullmatch(r"/orgs/[^/]+/installations", path) and not self.org_admin_reads:
             return js({"message": "You must be an organization owner"}, 403)
         if re.fullmatch(r"/orgs/[^/]+/installations", path):
@@ -456,6 +464,19 @@ class KickstartTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn(f"updated {clone}", out)
         self.assertNotIn("POST /repos/replypen/site-template/generate", self.names(writes))
+
+    def test_self_service_gives_the_fleet_editors_team_write(self):
+        self.org_setup()
+        self.hosting["editors_team"] = "site-editors"
+        _, (code, out, writes) = self.self_service()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.world.team_repos, {("site-editors", "beta/site-test")})
+        self.assertIn("team site-editors can write", out)
+        self.world.team_repos.clear()
+        self.world.team_refused = True  # a rerun by someone who is not repo admin: a hint, not a failure
+        _, (code, out, _) = self.self_service()
+        self.assertEqual(code, 0, out)
+        self.assertIn("team site-editors not granted write, HTTP 403", out)
 
     def test_self_service_by_an_owner_stops_while_the_app_sees_selected_repos_only(self):
         self.org_setup()
