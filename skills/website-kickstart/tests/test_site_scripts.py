@@ -147,3 +147,26 @@ def test_proposal_page_monthly_teaser_replaces_findability_section(tmp_path):
     assert "(was niet in top 20)" in html and "4 van 6" in html and "1 foto doorsturen" in html
     assert "geen belofte" in html
     assert "Het volledige rapport, punt per punt" not in html  # the old findability section is replaced, not added
+
+
+def test_proposal_page_keeps_a_transparent_logo_transparent(tmp_path):
+    """A logo with a transparent background stays transparent on the page (Mondzorg Alken, 2026-12: its logo
+    became a blue-grey block because the hidden colours behind the transparent pixels showed)."""
+    pytest.importorskip("PIL")
+    from PIL import Image
+    page = _load("proposal_page")
+    rgba = Image.new("RGBA", (40, 20), (0, 90, 160, 0))  # fully transparent, with a colour hiding behind it
+    rgba.putpixel((5, 5), (0, 90, 160, 255))
+    rgba.save(tmp_path / "rgba.png")
+    Image.new("LA", (40, 20), (200, 0)).save(tmp_path / "la.png")
+    pal = Image.new("P", (40, 20), 1)
+    pal.putpalette([255, 255, 255, 0, 90, 160])
+    pal.info["transparency"] = 1
+    pal.save(tmp_path / "pal.png", transparency=1)
+    imgs = page.Images(tmp_path, tmp_path / "out")
+    for name in ("rgba", "la", "pal"):
+        imgs.put(f"{name}.png", name, width=480)
+        with Image.open(tmp_path / "out" / "img" / f"{name}.webp") as im:
+            assert im.mode == "RGBA", name
+            assert im.getpixel((30, 15))[3] == 0, name  # the background is still see-through
+

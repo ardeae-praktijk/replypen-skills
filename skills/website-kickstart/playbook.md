@@ -189,6 +189,8 @@ tenant's field, still classy. The wrapper sets the depth (home only, or the main
   things to open, not four. **No judge or council
   scores** on it: they steer the choice. `layout` is the wrapper's call: `primary` = A is the proposal, B/C below as
   other ideas; `equal` = equal columns. `credit` carries the company's required credit line.
+  Before sharing the link, open `/voorstellen` itself at 1280 and 390 and look at the logo and every image: the
+  page is generated, so `shoot.py` on the site never sees it (Mondzorg Alken, 2026-12: a logo shown as a coloured block).
 
 ## 3. Edit loop (chat)
 
