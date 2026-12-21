@@ -25,6 +25,7 @@ proposal.json (paths relative to the file):
                                   # online plannen staan meteen bovenaan"), not comparisons; absent → A's plus, headed
                                   # "Waarom deze versie"
   "directions": [{"letter": "A", "name": "Vertrouwd", "url": "https://…", "pitch": "…", "origin": "…",
+                  # url: optional on B, C… (a direction no longer online: screenshots only, no open button)
                   "plus": ["…"], "minus": ["…"], "desktop": "a-desktop.jpg", "phone": "a-phone.jpg",
                   "full": "a-desktop-full.jpg",          # whole page, computer (2560 px wide = sharp at 2x)
                   "phone_full": "a-phone-full.jpg",      # optional: whole page, phone; the zoom gets Computer | Gsm
@@ -345,7 +346,7 @@ def shots(d: dict, imgs: Images, t: dict, title: str, eager: bool = False) -> tu
                   f'{e(t["view_desktop"])}</button><button type="button" data-view="phone" aria-pressed="false">'
                   f'{e(t["view_phone"])}</button></span>')
     dialog = f"""<dialog id="{did}"{' class="live"' if embed else ''} aria-label="{e(title)}">
-  <div class="bar"><span>{e(title)}</span>{toggle}<span class="bar-r">{ext(d['url'], t['open_short'], t, 'btn sm-btn')}<button type="button" class="close">{e(t['close'])}</button></span></div>
+  <div class="bar"><span>{e(title)}</span>{toggle}<span class="bar-r">{ext(d['url'], t['open_short'], t, 'btn sm-btn') if d.get('url') else ''}<button type="button" class="close">{e(t['close'])}</button></span></div>
   {panes}
 </dialog>"""
     return pic, dialog
@@ -374,7 +375,7 @@ def card(d: dict, imgs: Images, t: dict, secondary: bool = False) -> tuple[str, 
     <h3>{e(d['name'])}</h3>
     <p class="pitch">{e(d.get('pitch'))}</p>
     {why}
-    <p class="knoppen">{ext(d['url'], t['open_short'], t, btn)}</p>
+    {f'<p class="knoppen">{ext(d["url"], t["open_short"], t, btn)}</p>' if d.get('url') else ''}
   </div>
 </article>""", dialog
 
